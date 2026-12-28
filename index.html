@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday, Sakshi ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Persistent Music Pill -->
+  <button class="music-pill" id="musicBtn" onclick="toggleMusic()">
+    <div class="eq-bars"><span></span><span></span><span></span></div>
+    <span id="musicText">♫ Play Melody</span>
+  </button>
+
+  <!-- Continuous Starry Night Backdrop (Stages 3–7) -->
+  <div id="starry-layer"></div>
+
+  <!-- High-DPI Confetti & Fireworks Overlay -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- STAGE 0: HD CUPID'S BOW & CRYSTAL HEART -->
+  <section class="screen active" id="stage-bow">
+    <div class="bow-ambient" id="bowAmbient"></div>
+    <div class="bow-header">
+      <div class="bow-badge">✦ FOR SAKSHI ✦</div>
+      <p>a little something, for you</p>
+    </div>
+    <canvas id="bow-canvas"></canvas>
+    <div class="bow-footer">
+      <div class="pull-pill">Pull &amp; Release</div>
+      <div class="bow-subhint">Drag the golden bow back to shoot the heart (or tap the heart)</div>
+    </div>
+  </section>
+
+  <!-- STAGE 1: FESTIVE CRIMSON BANNER -->
+  <section class="screen" id="stage-banner" onclick="goToStage('stage-tree')">
+    <!-- Left & Right Corner Bunting (Clear of Top Music Pill) -->
+    <svg class="corner-bunting left" viewBox="0 0 180 90" preserveAspectRatio="none">
+      <path d="M0,18 Q90,62 175,0" fill="none" stroke="#ffd166" stroke-width="2.2" opacity="0.9" />
+      <polygon points="14,24 44,35 24,58" fill="#ffd166" />
+      <polygon points="56,37 86,40 68,66" fill="#fff0f6" />
+      <polygon points="98,38 128,31 116,58" fill="#ff9ebb" />
+      <polygon points="136,25 162,10 154,39" fill="#ffd166" />
+      <circle cx="50" cy="36" r="3.5" fill="#fff8d6" class="fairy-bulb" />
+      <circle cx="92" cy="39" r="3.5" fill="#ffd166" class="fairy-bulb" />
+      <circle cx="132" cy="28" r="3.5" fill="#fff8d6" class="fairy-bulb" />
+    </svg>
+    <svg class="corner-bunting right" viewBox="0 0 180 90" preserveAspectRatio="none">
+      <path d="M5,0 Q90,62 180,18" fill="none" stroke="#ffd166" stroke-width="2.2" opacity="0.9" />
+      <polygon points="18,10 44,25 26,39" fill="#ffd166" />
+      <polygon points="52,31 82,38 64,58" fill="#ff9ebb" />
+      <polygon points="94,40 124,37 112,66" fill="#fff0f6" />
+      <polygon points="136,35 166,24 156,58" fill="#ffd166" />
+      <circle cx="48" cy="28" r="3.5" fill="#fff8d6" class="fairy-bulb" />
+      <circle cx="88" cy="39" r="3.5" fill="#ffd166" class="fairy-bulb" />
+      <circle cx="130" cy="36" r="3.5" fill="#fff8d6" class="fairy-bulb" />
+    </svg>
+
+    <div class="banner-particles" id="bannerParticles"></div>
+    <div class="banner-watermark">20</div>
+
+    <div class="banner-content">
+      <div class="banner-pill">✨ Chapter Twenty ✨</div>
+      <div class="banner-top">make a wish...</div>
+      <h1 class="banner-main">Happy Birthday</h1>
+      <svg class="swoosh-svg" viewBox="0 0 300 28">
+        <path class="swoosh-path" d="M12,20 Q150,2 288,16" />
+      </svg>
+      <div class="banner-sub">to someone worth celebrating</div>
+      <div class="banner-tap">Tap anywhere to continue ✨</div>
+    </div>
+  </section>
+
+  <!-- STAGE 2: HD BLOOMING HEART TREE -->
+  <section class="screen" id="stage-tree">
+    <div class="tree-bokeh" id="treeBokeh"></div>
+    <div class="tree-layout">
+      <div class="tree-copy">
+        <div class="tree-kicker">It's officially your day</div>
+        <h2 class="tree-title">Happy Birthday,<br>Sakshi</h2>
+        <div class="tree-sub">here's to a year that blooms</div>
+        <div class="dob-chip">20 • 01 • 2006</div>
+      </div>
+      <div class="tree-visual-wrap">
+        <img src="Images/tree.png" alt="Blooming Heart Tree" class="hd-tree-img" id="hdTreeImg" />
+        <canvas id="tree-petals-canvas"></canvas>
+      </div>
+    </div>
+    <button class="btn-coral" onclick="goToStage('stage-cake')">Keep going →</button>
+  </section>
+
+  <!-- STAGE 3: HD BIRTHDAY CAKE & INTERACTIVE CANDLE -->
+  <section class="screen" id="stage-cake">
+    <div class="stage-kicker">First things first 🎂</div>
+    <h2 class="stage-title" id="cakeHeading">Baking something sweet...</h2>
+
+    <div class="cake-stage-hd" id="cakeStageHd" onclick="interactCake()">
+      <div class="candle-ambient-glow" id="candleAmbientGlow"></div>
+      <img src="Images/cake.png" alt="Birthday Cake" class="hd-cake-img" id="hdCakeImg" />
+
+      <!-- Interactive Flame & Smoke Positioned Directly on the Candle Wick -->
+      <div class="hd-flame-anchor">
+        <div class="hd-flame" id="candleFlame"></div>
+        <div class="hd-smoke" id="smokePuff">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cake-prompt" id="cakePrompt"></div>
+    <button class="btn-coral btn-hidden" id="cakeNextBtn" onclick="goToStage('stage-balloons')">Keep going →</button>
+  </section>
+
+  <!-- STAGE 4: POP THE BALLOONS -->
+  <section class="screen" id="stage-balloons">
+    <div class="balloons-head">
+      <h2 class="stage-title">Pop the balloons 🎈</h2>
+      <p>5 balloons. Each one holds a reason you're loved. Pop them all. 🎈</p>
+    </div>
+
+    <div class="balloon-row">
+      <div class="balloon-item" onclick="popBalloon(0, this)">01</div>
+      <div class="balloon-item" onclick="popBalloon(1, this)">02</div>
+      <div class="balloon-item" onclick="popBalloon(2, this)">03</div>
+      <div class="balloon-item" onclick="popBalloon(3, this)">04</div>
+      <div class="balloon-item" onclick="popBalloon(4, this)">05</div>
+    </div>
+
+    <div class="reason-stack">
+      <div class="reason-box" id="rbox-0">
+        <div class="reason-label">&gt; Reason No. 1</div>
+        <div class="reason-msg">Sakshi, your smile is pure <em>serendipity</em>.</div>
+      </div>
+      <div class="reason-box" id="rbox-1">
+        <div class="reason-label">&gt; Reason No. 2</div>
+        <div class="reason-msg">Your heart holds <em>boundless compassion</em> for every soul.</div>
+      </div>
+      <div class="reason-box" id="rbox-2">
+        <div class="reason-label">&gt; Reason No. 3</div>
+        <div class="reason-msg">Your childish whims are <em>irresistibly endearing</em>.</div>
+      </div>
+      <div class="reason-box" id="rbox-3">
+        <div class="reason-label">&gt; Reason No. 4</div>
+        <div class="reason-msg">Your purity is so <em>ethereal</em>, it leaves me <em>spellbound</em>.</div>
+      </div>
+      <div class="reason-box" id="rbox-4">
+        <div class="reason-label">&gt; Reason No. 5</div>
+        <div class="reason-msg">Keep smiling, for in that smile, you look <em>complete</em>. ✨</div>
+      </div>
+    </div>
+
+    <div class="thousand-more" id="thousandMore">...and a thousand more reasons 💛</div>
+    <button class="btn-coral btn-hidden" id="balloonsNextBtn" onclick="goToStage('stage-memories')">Keep going →</button>
+  </section>
+
+  <!-- STAGE 5: POLAROID MEMORIES (6 PHOTOS) -->
+  <section class="screen" id="stage-memories">
+    <h2 class="stage-title">A walk down memory lane</h2>
+    <p class="mem-sub">swipe through 💕</p>
+
+    <div class="polaroid-deck" id="polaroidDeck">
+      <div class="polaroid-card"><div class="polaroid-pin">♥</div><img src="Images/1.jpg" alt="Memory 1" /></div>
+      <div class="polaroid-card"><div class="polaroid-pin">♥</div><img src="Images/2.jpg" alt="Memory 2" /></div>
+      <div class="polaroid-card"><div class="polaroid-pin">♥</div><img src="Images/3.jpg" alt="Memory 3" /></div>
+      <div class="polaroid-card"><div class="polaroid-pin">♥</div><img src="Images/4.jpg" alt="Memory 4" /></div>
+      <div class="polaroid-card"><div class="polaroid-pin">♥</div><img src="Images/5.jpg" alt="Memory 5" /></div>
+      <div class="polaroid-card"><div class="polaroid-pin">♥</div><img src="Images/6.jpg" alt="Memory 6" /></div>
+    </div>
+
+    <div class="deck-dots" id="deckDots"></div>
+
+    <div class="deck-controls">
+      <button class="deck-mini-btn" onclick="prevPhoto()">← Prev</button>
+      <button class="deck-mini-btn" onclick="nextPhoto()">Next →</button>
+    </div>
+
+    <button class="btn-coral" onclick="goToStage('stage-letter')">Keep going →</button>
+  </section>
+
+  <!-- STAGE 6: HD ENVELOPE & TYPEWRITER LETTER -->
+  <section class="screen" id="stage-letter">
+    <div class="letter-head">
+      <h2 class="stage-title">One last thing, Sakshi...</h2>
+      <p>Once an era, you matter</p>
+    </div>
+
+    <div class="hd-envelope-wrap" id="goldEnvelope" onclick="openLetter()">
+      <img src="Images/envelope.png" alt="Sealed Birthday Envelope" class="hd-envelope-img" />
+      <div class="envelope-cta">💌 Tap to break the seal</div>
+    </div>
+
+    <div class="notepad-card" id="notepadCard" onclick="finishTypingNow()">
+      <div class="notepad-text" id="notepadText"></div>
+      <div class="notepad-sign" id="notepadSign">— Your Saksham ♡</div>
+      <div class="pad-heart-badge">💛</div>
+    </div>
+
+    <button class="btn-coral btn-hidden" id="letterNextBtn" onclick="goToStage('stage-finale')">Continue →</button>
+  </section>
+
+  <!-- STAGE 7: GRAND BIRTHDAY FINALE -->
+  <section class="screen" id="stage-finale">
+    <!-- Left & Right Corner Bunting (Clear of Top Music Pill) -->
+    <svg class="corner-bunting left" viewBox="0 0 180 90" preserveAspectRatio="none">
+      <path d="M0,18 Q90,62 175,0" fill="none" stroke="#ffd166" stroke-width="2.2" opacity="0.9" />
+      <polygon points="14,24 44,35 24,58" fill="#ffd166" />
+      <polygon points="56,37 86,40 68,66" fill="#ff5c8a" />
+      <polygon points="98,38 128,31 116,58" fill="#d896ff" />
+      <polygon points="136,25 162,10 154,39" fill="#ffd166" />
+      <circle cx="50" cy="36" r="3.5" fill="#fff8d6" class="fairy-bulb" />
+      <circle cx="92" cy="39" r="3.5" fill="#ffd166" class="fairy-bulb" />
+      <circle cx="132" cy="28" r="3.5" fill="#fff8d6" class="fairy-bulb" />
+    </svg>
+    <svg class="corner-bunting right" viewBox="0 0 180 90" preserveAspectRatio="none">
+      <path d="M5,0 Q90,62 180,18" fill="none" stroke="#ffd166" stroke-width="2.2" opacity="0.9" />
+      <polygon points="18,10 44,25 26,39" fill="#ffd166" />
+      <polygon points="52,31 82,38 64,58" fill="#74c0fc" />
+      <polygon points="94,40 124,37 112,66" fill="#ff5c8a" />
+      <polygon points="136,35 166,24 156,58" fill="#ffd166" />
+      <circle cx="48" cy="28" r="3.5" fill="#fff8d6" class="fairy-bulb" />
+      <circle cx="88" cy="39" r="3.5" fill="#ffd166" class="fairy-bulb" />
+      <circle cx="130" cy="36" r="3.5" fill="#fff8d6" class="fairy-bulb" />
+    </svg>
+
+    <div class="finale-balloons" id="finaleBalloons"></div>
+
+    <div class="finale-card">
+      <div class="cheers-pill">🥂 Cheers to 20 ✨</div>
+      <div class="finale-caps">HAPPY BIRTHDAY</div>
+      <div class="finale-name">Sakshi!</div>
+      <div class="finale-note">20 • 01 • 2006 — Wishing you endless smiles ✨</div>
+      <button class="btn-replay" onclick="location.reload()">Replay Experience ↺</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
